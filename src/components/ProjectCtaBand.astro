@@ -1,0 +1,147 @@
+---
+/**
+ * WordPress Gutenberg Mapping:
+ * Full-width dark Group Block → 2-Column CTA & Contact Details (DAN'S CUT.pptx Slide 27).
+ */
+import { SITE } from '../data/site';
+---
+
+<section class="jzw-cta" id="contact">
+  <div class="jzw-container jzw-cta__grid">
+    <div class="jzw-cta__left">
+      <p class="jzw-eyebrow">Contact Us</p>
+      <h2 class="jzw-cta__title">Let’s put our design experience to work for you.</h2>
+      <p class="jzw-cta__body">
+        If you’re thinking about your next project, we’d love to hear more about it. Reach out to
+        our team to start a conversation with one of our regional offices.
+      </p>
+      <div class="jzw-cta__actions">
+        <a href={SITE.emailHref} class="jzw-btn jzw-btn--primary">
+          Start a Project
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </a>
+        <a href={SITE.phoneHref} class="jzw-btn jzw-btn--outline-light">
+          Call {SITE.phone}
+        </a>
+      </div>
+    </div>
+
+    <div class="jzw-cta__right">
+      <div class="jzw-cta__info-block">
+        <span class="jzw-cta__info-label">Direct Inquiries</span>
+        <a href={SITE.emailHref} class="jzw-cta__info-value">{SITE.email}</a>
+        <a href={SITE.phoneHref} class="jzw-cta__info-value">{SITE.phone}</a>
+      </div>
+
+      <div class="jzw-cta__info-block">
+        <span class="jzw-cta__info-label">Utah Offices</span>
+        <p class="jzw-cta__offices">{SITE.offices.join('  ·  ')}</p>
+        <p class="jzw-cta__hq">HQ: 45 E. Center Street, Ste. 202, North Salt Lake, UT 84054</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .jzw-cta {
+    background-color: var(--jzw-charcoal-deep);
+    color: var(--jzw-white);
+    padding-block: clamp(4rem, 7vw, 6rem);
+    border-top: 3px solid var(--jzw-orange);
+  }
+
+  .jzw-cta__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  .jzw-cta__title {
+    font-family: var(--jzw-font-display);
+    font-size: clamp(1.9rem, 3.3vw, 2.85rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--jzw-white);
+    margin: 0 0 1.1rem;
+    max-width: 560px;
+  }
+
+  .jzw-cta__body {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.72;
+    color: rgba(255, 255, 255, 0.78);
+    max-width: 520px;
+    margin: 0 0 2rem;
+  }
+
+  .jzw-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+
+  .jzw-cta__right {
+    border-left: 1px solid var(--jzw-border-dark);
+    padding-left: clamp(1.5rem, 4vw, 3rem);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .jzw-cta__info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .jzw-cta__info-label {
+    font-family: var(--jzw-font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--jzw-orange);
+    margin-bottom: 0.25rem;
+  }
+
+  .jzw-cta__info-value {
+    font-family: var(--jzw-font-display);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--jzw-white);
+    transition: color var(--jzw-transition);
+  }
+
+  .jzw-cta__info-value:hover {
+    color: var(--jzw-orange);
+  }
+
+  .jzw-cta__offices {
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: var(--jzw-white);
+    margin: 0;
+  }
+
+  .jzw-cta__hq {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.65);
+    margin: 0.2rem 0 0;
+  }
+
+  @media (max-width: 860px) {
+    .jzw-cta__grid {
+      grid-template-columns: 1fr;
+    }
+    .jzw-cta__right {
+      border-left: none;
+      border-top: 1px solid var(--jzw-border-dark);
+      padding-left: 0;
+      padding-top: 2rem;
+    }
+  }
+</style>

@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import ProjectCtaBand from '../components/ProjectCtaBand.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+/**
+ * Team Page — copy directly from 2026.12.15 - DAN'S CUT.pptx Slide 12.
+ * Card styling mirrors Slide 14's team grid (crisp portrait photo, uppercase
+ * charcoal name, wide-tracked light orange role subtitle).
+ * Replace placeholder names/roles with final roster details when ready.
+ */
+const featuredTeam = [
+  { image: '/images/team/image-034.jpg', name: 'Leadership Member', role: 'Principal Architect' },
+  { image: '/images/team/image-105.jpg', name: 'Team Member', role: 'Senior Project Architect' },
+  { image: '/images/team/image-211.jpg', name: 'Team Member', role: 'Interior Designer' },
+  { image: '/images/team/image-222.jpg', name: 'Team Member', role: 'Project Coordinator' },
+];
+---
+
+<BaseLayout title="Our Team — JZW Architects">
+  <SiteHeader variant="solid" active="Team" />
+  <main>
+    <section class="jzw-team">
+      <div class="jzw-container">
+        <div class="jzw-team__head">
+          <p class="jzw-eyebrow">Our Team</p>
+          <h1 class="jzw-heading">The people behind our work.</h1>
+          <p class="jzw-lead jzw-team__lead">
+            Our people are what makes JZW special. Our staff brings different backgrounds,
+            perspectives, and strengths to each project. We have a team of over 50 incredibly
+            talented and dedicated architects and designers that bring each project to life.
+            Meet the people behind our work.
+          </p>
+        </div>
+
+        <div class="jzw-team__grid">
+          {
+            featuredTeam.map((member) => (
+              <article class="jzw-team-card">
+                <div class="jzw-team-card__photo">
+                  <img src={member.image} alt={member.name} loading="lazy" />
+                </div>
+                <h2 class="jzw-team-card__name">{member.name}</h2>
+                <p class="jzw-team-card__role">{member.role}</p>
+              </article>
+            ))
+          }
+        </div>
+
+        <p class="jzw-team__note">
+          Draft preview: showing 4 sample headshots from <code>Portfolio/Headshots/</code>.
+          Full 50+ person roster can be imported once names and titles are finalized.
+        </p>
+      </div>
+    </section>
+
+    <ProjectCtaBand />
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style is:global>
+  .jzw-team {
+    padding-block: var(--jzw-section-pad);
+    background-color: var(--jzw-white);
+  }
+
+  .jzw-team__head {
+    max-width: 720px;
+    margin-bottom: clamp(2.75rem, 5vw, 4rem);
+  }
+
+  .jzw-team__lead {
+    font-weight: 300;
+  }
+
+  .jzw-team__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .jzw-team-card__photo {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background-color: var(--jzw-stone);
+    margin-bottom: 1rem;
+  }
+
+  .jzw-team-card__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 600ms var(--jzw-ease);
+  }
+
+  .jzw-team-card:hover .jzw-team-card__photo img {
+    transform: scale(1.03);
+  }
+
+  .jzw-team-card__name {
+    font-family: var(--jzw-font-display);
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--jzw-charcoal-deep);
+    margin: 0 0 0.25rem;
+  }
+
+  .jzw-team-card__role {
+    font-family: var(--jzw-font-display);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--jzw-orange);
+    margin: 0;
+  }
+
+  .jzw-team__note {
+    margin: 3rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--jzw-border);
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--jzw-slate);
+  }
+
+  @media (max-width: 960px) {
+    .jzw-team__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .jzw-team__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,617 @@
+---
+/**
+ * WordPress Gutenberg Mapping:
+ * Two reusable patterns:
+ *  1) 2×2 Signature Typology Grid (4 Cover Blocks matching DAN'S CUT.pptx Slide 16)
+ *  2) Filterable Selected Projects Grid (Query Loop / Portfolio CPT Grid + lightweight Modal)
+ */
+import { SIGNATURE_TYPOLOGIES, FILTER_TABS, FEATURED_PROJECTS } from '../data/portfolio';
+---
+
+<section class="jzw-portfolio" id="portfolio">
+  <div class="jzw-container">
+    <div class="jzw-portfolio__head">
+      <div>
+        <p class="jzw-eyebrow">Portfolio</p>
+        <h2 class="jzw-heading">Work across asset classes.</h2>
+      </div>
+      <p class="jzw-lead jzw-portfolio__lead">
+        From alpine resorts and national retail rollouts to custom mountain residences and
+        transit-oriented communities.
+      </p>
+    </div>
+
+    <!-- Part 1: 4 Signature Typologies (Mirrors DAN'S CUT Slide 16) -->
+    <div class="jzw-typologies" aria-label="Core Portfolio Typologies">
+      {
+        SIGNATURE_TYPOLOGIES.map((typ) => (
+          <button
+            type="button"
+            class="jzw-typology-card"
+            data-typology-jump={typ.key}
+            aria-label={`Filter projects by ${typ.label}`}
+          >
+            <img src={typ.image} alt={typ.label} loading="lazy" />
+            <div class="jzw-typology-card__scrim" aria-hidden="true"></div>
+            <div class="jzw-typology-card__content">
+              <span class="jzw-typology-card__title">{typ.label}</span>
+              <span class="jzw-typology-card__sub">{typ.subtitle}</span>
+              <span class="jzw-typology-card__cta">
+                {typ.count}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </span>
+            </div>
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Part 2: Filterable Selected Projects Grid -->
+    <div class="jzw-projects-wrap" id="selected-projects">
+      <div class="jzw-projects-bar">
+        <h3 class="jzw-projects-bar__title">Selected Projects</h3>
+        <div class="jzw-filter-tabs" role="tablist" aria-label="Filter projects by typology">
+          {
+            FILTER_TABS.map((tab, idx) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                class={`jzw-filter-tab ${idx === 0 ? 'is-active' : ''}`}
+                data-filter={tab.key}
+              >
+                {tab.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="jzw-projects-grid" id="projects-grid">
+        {
+          FEATURED_PROJECTS.map((project, idx) => (
+            <article
+              class={`jzw-project-card ${idx === 0 || idx === 3 ? 'jzw-project-card--wide' : ''}`}
+              data-category={project.category}
+              data-wide={idx === 0 || idx === 3 ? 'true' : 'false'}
+              data-project-json={JSON.stringify(project)}
+            >
+              <button
+                type="button"
+                class="jzw-project-card__trigger"
+                aria-label={`View details for ${project.title}`}
+              >
+                <div class="jzw-project-card__img-wrap">
+                  <img src={project.image} alt={project.title} loading="lazy" />
+                </div>
+                <div class="jzw-project-card__meta">
+                  <div class="jzw-project-card__top">
+                    <span class="jzw-project-card__cat">{project.categoryLabel}</span>
+                    {project.scale && <span class="jzw-project-card__scale">{project.scale}</span>}
+                  </div>
+                  <h4 class="jzw-project-card__title">{project.title}</h4>
+                  <p class="jzw-project-card__loc">{project.location}</p>
+                </div>
+              </button>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightweight Architectural Project Quick-View Modal -->
+  <div class="jzw-modal" id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="jzw-modal__backdrop" data-modal-close></div>
+    <div class="jzw-modal__panel">
+      <button type="button" class="jzw-modal__close" data-modal-close aria-label="Close project details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="jzw-modal__img-wrap">
+        <img id="modal-img" src="" alt="" />
+      </div>
+      <div class="jzw-modal__body">
+        <p class="jzw-eyebrow" id="modal-category"></p>
+        <h3 class="jzw-modal__title" id="modal-title"></h3>
+        <p class="jzw-modal__facts" id="modal-facts"></p>
+        <p class="jzw-modal__summary" id="modal-summary"></p>
+        <div class="jzw-modal__footer">
+          <a href="/contact" class="jzw-btn jzw-btn--primary" data-modal-close>
+            Discuss a Similar Project
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .jzw-portfolio {
+    padding-block: var(--jzw-section-pad);
+    background-color: var(--jzw-stone);
+  }
+
+  .jzw-portfolio__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    margin-bottom: clamp(2.25rem, 4.5vw, 3.25rem);
+  }
+
+  .jzw-portfolio__lead {
+    max-width: 440px;
+  }
+
+  /* 2×2 Signature Typologies */
+  .jzw-typologies {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-bottom: clamp(3.5rem, 6vw, 5rem);
+  }
+
+  .jzw-typology-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    text-align: left;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: var(--jzw-charcoal-ink);
+  }
+
+  .jzw-typology-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 800ms var(--jzw-ease);
+  }
+
+  .jzw-typology-card__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      0deg,
+      rgba(22, 24, 26, 0.84) 0%,
+      rgba(22, 24, 26, 0.28) 55%,
+      rgba(22, 24, 26, 0.14) 100%
+    );
+    transition: background var(--jzw-transition);
+  }
+
+  .jzw-typology-card__content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: clamp(1.4rem, 3vw, 2.25rem);
+    color: var(--jzw-white);
+  }
+
+  .jzw-typology-card__title {
+    font-family: var(--jzw-font-display);
+    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+
+  .jzw-typology-card__sub {
+    font-size: 0.92rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.84);
+    margin-bottom: 0.95rem;
+  }
+
+  .jzw-typology-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--jzw-font-display);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--jzw-orange);
+  }
+
+  .jzw-typology-card__cta svg {
+    width: 14px;
+    height: 14px;
+    transition: transform var(--jzw-transition);
+  }
+
+  .jzw-typology-card:hover img {
+    transform: scale(1.06);
+  }
+
+  .jzw-typology-card:hover .jzw-typology-card__cta svg {
+    transform: translateX(4px);
+  }
+
+  /* Filter Bar */
+  .jzw-projects-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--jzw-border);
+  }
+
+  .jzw-projects-bar__title {
+    font-family: var(--jzw-font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--jzw-charcoal-deep);
+    margin: 0;
+  }
+
+  .jzw-filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.4rem;
+  }
+
+  .jzw-filter-tab {
+    position: relative;
+    padding: 0.4rem 0;
+    background: transparent;
+    border: none;
+    font-family: var(--jzw-font-display);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--jzw-slate);
+    transition: color var(--jzw-transition);
+  }
+
+  .jzw-filter-tab::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background-color: var(--jzw-orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--jzw-transition);
+  }
+
+  .jzw-filter-tab:hover,
+  .jzw-filter-tab.is-active {
+    color: var(--jzw-orange);
+  }
+
+  .jzw-filter-tab.is-active::after {
+    transform: scaleX(1);
+  }
+
+  /* Selected Projects Grid */
+  .jzw-projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .jzw-project-card {
+    background-color: var(--jzw-white);
+    border: 1px solid var(--jzw-border);
+    transition: transform var(--jzw-transition), box-shadow var(--jzw-transition);
+  }
+
+  .jzw-project-card--wide {
+    grid-column: span 2;
+  }
+
+  .jzw-project-card.is-hidden {
+    display: none;
+  }
+
+  .jzw-project-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 36px rgba(30, 32, 34, 0.08);
+  }
+
+  .jzw-project-card__trigger {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    text-align: left;
+  }
+
+  .jzw-project-card__img-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: var(--jzw-stone-warm);
+  }
+
+  .jzw-project-card--wide .jzw-project-card__img-wrap {
+    aspect-ratio: 21 / 9;
+  }
+
+  .jzw-project-card__img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms var(--jzw-ease);
+  }
+
+  .jzw-project-card:hover .jzw-project-card__img-wrap img {
+    transform: scale(1.045);
+  }
+
+  .jzw-project-card__meta {
+    padding: 1.25rem 1.35rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
+  }
+
+  .jzw-project-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .jzw-project-card__cat {
+    font-family: var(--jzw-font-display);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--jzw-orange);
+  }
+
+  .jzw-project-card__scale {
+    font-family: var(--jzw-font-mono);
+    font-size: 0.7rem;
+    color: var(--jzw-slate);
+  }
+
+  .jzw-project-card__title {
+    font-family: var(--jzw-font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--jzw-charcoal-deep);
+    margin: 0;
+  }
+
+  .jzw-project-card__loc {
+    font-size: 0.875rem;
+    color: var(--jzw-slate);
+    margin: 0;
+  }
+
+  /* Quick-View Modal */
+  .jzw-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+
+  .jzw-modal[hidden] {
+    display: none;
+  }
+
+  .jzw-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(20, 22, 24, 0.76);
+    backdrop-filter: blur(4px);
+  }
+
+  .jzw-modal__panel {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 920px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background-color: var(--jzw-white);
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.3);
+  }
+
+  .jzw-modal__close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 3;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--jzw-border);
+    border-radius: var(--jzw-radius-btn);
+    background-color: rgba(255, 255, 255, 0.94);
+    color: var(--jzw-charcoal-deep);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .jzw-modal__close svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .jzw-modal__close:hover {
+    background-color: var(--jzw-orange);
+    border-color: var(--jzw-orange);
+    color: var(--jzw-white);
+  }
+
+  .jzw-modal__img-wrap {
+    background-color: var(--jzw-charcoal-ink);
+    min-height: 280px;
+  }
+
+  .jzw-modal__img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .jzw-modal__body {
+    padding: clamp(1.75rem, 3.5vw, 2.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .jzw-modal__title {
+    font-family: var(--jzw-font-display);
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--jzw-charcoal-deep);
+    margin: 0 0 0.6rem;
+  }
+
+  .jzw-modal__facts {
+    font-family: var(--jzw-font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    color: var(--jzw-slate);
+    margin: 0 0 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--jzw-border);
+  }
+
+  .jzw-modal__summary {
+    font-size: 0.96rem;
+    line-height: 1.72;
+    color: var(--jzw-charcoal);
+    margin: 0 0 1.75rem;
+  }
+
+  @media (max-width: 1024px) {
+    .jzw-projects-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .jzw-project-card--wide {
+      grid-column: span 1;
+    }
+    .jzw-project-card--wide .jzw-project-card__img-wrap {
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .jzw-typologies,
+    .jzw-projects-grid,
+    .jzw-modal__panel {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const tabs = Array.from(document.querySelectorAll('.jzw-filter-tab'));
+    const cards = Array.from(document.querySelectorAll('.jzw-project-card'));
+    const jumpBtns = Array.from(document.querySelectorAll('[data-typology-jump]'));
+    const gridSection = document.getElementById('selected-projects');
+
+    const applyFilter = (key) => {
+      tabs.forEach((t) => {
+        const active = t.getAttribute('data-filter') === key;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      cards.forEach((card) => {
+        const match = key === 'all' || card.getAttribute('data-category') === key;
+        card.classList.toggle('is-hidden', !match);
+        const isWide = card.getAttribute('data-wide') === 'true';
+        card.classList.toggle('jzw-project-card--wide', key === 'all' && isWide);
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => applyFilter(tab.getAttribute('data-filter') || 'all'));
+    });
+
+    jumpBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-typology-jump') || 'all';
+        applyFilter(key);
+        gridSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Quick-view modal
+    const modal = document.getElementById('project-modal');
+    const modalImg = document.getElementById('modal-img');
+    const modalCat = document.getElementById('modal-category');
+    const modalTitle = document.getElementById('modal-title');
+    const modalFacts = document.getElementById('modal-facts');
+    const modalSummary = document.getElementById('modal-summary');
+
+    const openModal = (data) => {
+      if (!modal) return;
+      modalImg.src = data.image;
+      modalImg.alt = data.title;
+      modalCat.textContent = data.categoryLabel;
+      modalTitle.textContent = data.title;
+      modalFacts.textContent = [data.scale, data.location].filter(Boolean).join('  •  ');
+      modalSummary.textContent = data.summary;
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeModal = () => {
+      if (!modal) return;
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    };
+
+    cards.forEach((card) => {
+      const btn = card.querySelector('.jzw-project-card__trigger');
+      btn?.addEventListener('click', () => {
+        const raw = card.getAttribute('data-project-json');
+        if (raw) openModal(JSON.parse(raw));
+      });
+    });
+
+    modal?.querySelectorAll('[data-modal-close]').forEach((el) => {
+      el.addEventListener('click', closeModal);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && !modal.hidden) closeModal();
+    });
+  })();
+</script>

@@ -1,0 +1,87 @@
+---
+/**
+ * WordPress Gutenberg Mapping:
+ * Template Part → Footer (full-width black bar matching DAN'S CUT.pptx Slide 27,
+ * displaying copyright left and Utah offices right).
+ */
+import { SITE } from '../data/site';
+---
+
+<footer class="jzw-footer">
+  <div class="jzw-container jzw-footer__inner">
+    <p class="jzw-footer__copy">{SITE.copyright}</p>
+
+    <ul class="jzw-footer__offices" aria-label="Utah Office Locations">
+      {
+        SITE.offices.map((office, idx) => (
+          <li>
+            <span>{office}</span>
+            {idx < SITE.offices.length - 1 && (
+              <span class="jzw-footer__sep" aria-hidden="true">|</span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>
+
+<style is:global>
+  .jzw-footer {
+    background-color: #161719;
+    color: var(--jzw-white);
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    padding-block: 1.1rem;
+  }
+
+  .jzw-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+  }
+
+  .jzw-footer__copy {
+    margin: 0;
+    font-family: var(--jzw-font-body);
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .jzw-footer__offices {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.65rem;
+    font-family: var(--jzw-font-display);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .jzw-footer__offices li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .jzw-footer__sep {
+    color: var(--jzw-orange);
+    opacity: 0.85;
+  }
+
+  @media (max-width: 720px) {
+    .jzw-footer__inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

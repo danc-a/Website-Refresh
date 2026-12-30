@@ -1,0 +1,364 @@
+---
+/**
+ * WordPress Gutenberg Mapping:
+ * Template Part → Header (Home/Logo swap + Navigation block).
+ *
+ * variant="hero" (Homepage):
+ *   - At top over HeroCarousel: completely transparent with Home icon left & nav right.
+ *   - On scroll down into Contact section: smoothly fades in solid white sticky bar
+ *     with the JZW Architects logo left + hairline bottom border + nav right.
+ * variant="solid" (Inner pages):
+ *   - Always solid white sticky header with JZW logo left.
+ */
+import { SITE } from '../data/site';
+
+interface Props {
+  active?: string;
+  variant?: 'hero' | 'solid';
+}
+
+const { active = '', variant = 'solid' } = Astro.props;
+
+const navLinks = [
+  { label: 'Firm', href: '/firm' },
+  { label: 'Team', href: '/team' },
+  { label: 'Portfolio', href: '/portfolio' },
+  { label: 'Services', href: '/services' },
+  { label: 'Contact', href: variant === 'hero' ? '#contact' : '/contact' },
+];
+---
+
+<header class={`jzw-header jzw-header--${variant}`} id="site-header">
+  <div class="jzw-header__inner">
+    <div class="jzw-header__left">
+      {
+        variant === 'hero' ? (
+          <>
+            <a href="#top" class="jzw-header__home" aria-label="JZW Architects Home">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2.6L2.2 10.7a.75.75 0 0 0 .48 1.33H4.5v8.22c0 .69.56 1.25 1.25 1.25h4.25v-5.75a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5v5.75h4.25c.69 0 1.25-.56 1.25-1.25v-8.22h1.82a.75.75 0 0 0 .48-1.33L12 2.6z" />
+              </svg>
+            </a>
+            <a href="#top" class="jzw-header__logo jzw-header__logo--scroll" aria-label="JZW Architects Home">
+              <img src={SITE.logo} alt="JZW Architects" width="112" height="72" />
+            </a>
+          </>
+        ) : (
+          <a href="/" class="jzw-header__logo" aria-label="JZW Architects Home">
+            <img src={SITE.logo} alt="JZW Architects" width="112" height="72" />
+          </a>
+        )
+      }
+    </div>
+
+    <nav class="jzw-header__nav" aria-label="Primary Navigation">
+      <ul class="jzw-header__list">
+        {
+          navLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class={`jzw-header__link ${active === item.label ? 'is-active' : ''}`}
+                data-nav-label={item.label}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <button
+      type="button"
+      class="jzw-header__toggle"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      id="nav-toggle"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="jzw-mobile-nav" id="mobile-nav" hidden>
+    <ul>
+      {
+        navLinks.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class={`jzw-mobile-nav__link ${active === item.label ? 'is-active' : ''}`}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>
+
+<style is:global>
+  .jzw-header {
+    width: 100%;
+    z-index: 100;
+  }
+
+  /* Transparent overlay header on Hero — transitions smoothly to solid white bar on scroll */
+  .jzw-header--hero {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 76px;
+    background-color: rgba(255, 255, 255, 0);
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 320ms var(--jzw-ease),
+      border-color 320ms var(--jzw-ease),
+      box-shadow 320ms var(--jzw-ease);
+  }
+
+  .jzw-header--hero.is-scrolled {
+    background-color: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom-color: var(--jzw-border);
+    box-shadow: 0 4px 20px rgba(30, 32, 34, 0.06);
+  }
+
+  /* Standard solid header for inner pages */
+  .jzw-header--solid {
+    position: sticky;
+    top: 0;
+    height: var(--jzw-header-h);
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--jzw-border);
+  }
+
+  .jzw-header__inner {
+    height: 100%;
+    width: 100%;
+    padding-inline: clamp(1.25rem, 2.5vw, 2.75rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .jzw-header__left {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 52px;
+    min-width: 90px;
+  }
+
+  /* Top-left Home icon (visible at top of hero) */
+  .jzw-header__home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    color: var(--jzw-charcoal);
+    opacity: 1;
+    transition: opacity 280ms var(--jzw-ease), color var(--jzw-transition), transform var(--jzw-transition);
+  }
+
+  .jzw-header__home svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .jzw-header__home:hover {
+    color: var(--jzw-orange);
+    transform: translateY(-1px);
+  }
+
+  /* Logo fades in on hero header once scrolled down */
+  .jzw-header__logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .jzw-header__logo img {
+    height: 46px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .jzw-header__logo--scroll {
+    display: none;
+  }
+
+  .jzw-header--hero.is-scrolled .jzw-header__home {
+    display: none;
+  }
+
+  .jzw-header--hero.is-scrolled .jzw-header__logo--scroll {
+    display: inline-flex;
+  }
+
+  .jzw-header__list {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 3.2vw, 3.1rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .jzw-header__link {
+    position: relative;
+    display: inline-block;
+    padding-block: 0.35rem;
+    font-family: var(--jzw-font-body);
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    color: var(--jzw-charcoal);
+    transition: color var(--jzw-transition);
+  }
+
+  .jzw-header__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1.5px;
+    background-color: var(--jzw-orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--jzw-transition);
+  }
+
+  .jzw-header__link:hover,
+  .jzw-header__link.is-active {
+    color: var(--jzw-orange);
+  }
+
+  .jzw-header__link:hover::after,
+  .jzw-header__link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  /* Mobile Hamburger */
+  .jzw-header__toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 7px;
+    background: transparent;
+    border: 1px solid rgba(98, 100, 103, 0.32);
+    border-radius: 4px;
+  }
+
+  .jzw-header__toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--jzw-charcoal);
+    transition: transform var(--jzw-transition), opacity var(--jzw-transition);
+  }
+
+  .jzw-header__toggle[aria-expanded='true'] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .jzw-header__toggle[aria-expanded='true'] span:nth-child(2) {
+    opacity: 0;
+  }
+  .jzw-header__toggle[aria-expanded='true'] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .jzw-mobile-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--jzw-border);
+    box-shadow: 0 18px 36px rgba(30, 32, 34, 0.1);
+    padding: 1rem 1.5rem 1.75rem;
+  }
+
+  .jzw-mobile-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .jzw-mobile-nav__link {
+    display: block;
+    padding: 0.85rem 0;
+    font-family: var(--jzw-font-body);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--jzw-charcoal);
+    border-bottom: 1px solid var(--jzw-stone-warm);
+  }
+
+  .jzw-mobile-nav__link:hover,
+  .jzw-mobile-nav__link.is-active {
+    color: var(--jzw-orange);
+  }
+
+  @media (max-width: 760px) {
+    .jzw-header__nav {
+      display: none;
+    }
+    .jzw-header__toggle {
+      display: flex;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const header = document.getElementById('site-header');
+    const toggle = document.getElementById('nav-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    const contactNav = document.querySelector('[data-nav-label="Contact"]');
+
+    if (header && header.classList.contains('jzw-header--hero')) {
+      const updateHeader = () => {
+        const threshold = Math.max(240, window.innerHeight * 0.55);
+        const scrolled = window.scrollY > threshold;
+        header.classList.toggle('is-scrolled', scrolled);
+        if (contactNav) contactNav.classList.toggle('is-active', scrolled);
+      };
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      window.addEventListener('resize', updateHeader, { passive: true });
+      updateHeader();
+    }
+
+    if (toggle && mobileNav) {
+      toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        mobileNav.hidden = expanded;
+      });
+
+      mobileNav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          toggle.setAttribute('aria-expanded', 'false');
+          mobileNav.hidden = true;
+        });
+      });
+    }
+  })();
+</script>

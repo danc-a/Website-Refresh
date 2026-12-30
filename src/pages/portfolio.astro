@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import PortfolioShowcaseGrid from '../components/PortfolioShowcaseGrid.astro';
+import ProjectCtaBand from '../components/ProjectCtaBand.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<BaseLayout title="Portfolio — JZW Architects">
+  <SiteHeader variant="solid" active="Portfolio" />
+  <main>
+    <PortfolioShowcaseGrid />
+    <ProjectCtaBand />
+  </main>
+  <SiteFooter />
+</BaseLayout>

@@ -1,0 +1,474 @@
+---
+/**
+ * WordPress Gutenberg Mapping:
+ * Custom HTML Block or Cover Block Slider (matches DAN'S CUT.pptx Slides 1–9).
+ *
+ * Each slide places its photo inside a positioned `.jzw-hero__img-box`
+ * (`top: offsetTop; bottom: 0; left: 0; right: 0;`) so `object-fit: cover`
+ * always fills cleanly to the exact bottom edge of the viewport with zero
+ * white gap — while keeping the centered JZW Architects logo floating inside
+ * open negative space above every building, canopy, or interior focal point.
+ */
+import { HERO_SLIDES } from '../data/heroSlides';
+import { SITE } from '../data/site';
+---
+
+<section class="jzw-hero" id="top" aria-label="JZW Architects Showcase">
+  <div class="jzw-hero__slides" id="hero-slides">
+    {
+      HERO_SLIDES.map((slide, index) => {
+        const gradBg = `linear-gradient(180deg, rgba(255,255,255,${slide.gradientTopOpacity}) 0%, rgba(255,255,255,${slide.gradientTopOpacity}) ${slide.gradientSolidStop}, rgba(255,255,255,${(slide.gradientTopOpacity * 0.72).toFixed(2)}) 58%, rgba(255,255,255,${(slide.gradientTopOpacity * 0.28).toFixed(2)}) 82%, rgba(255,255,255,0) 100%)`;
+        return (
+          <figure
+            class={`jzw-hero__slide ${index === 0 ? 'is-active' : ''}`}
+            data-index={index}
+            aria-hidden={index === 0 ? 'false' : 'true'}
+          >
+            <div class="jzw-hero__img-box" style={`top: ${slide.offsetTop};`}>
+              <img
+                src={slide.image}
+                alt={slide.alt}
+                loading="eager"
+                decoding="async"
+                class="jzw-hero__img"
+                style={`object-position: ${slide.objectPosition};`}
+              />
+            </div>
+            <div
+              class="jzw-hero__top-gradient"
+              aria-hidden="true"
+              style={`height: ${slide.gradientHeight}; background: ${gradBg};`}
+            ></div>
+          </figure>
+        );
+      })
+    }
+  </div>
+
+  <!-- Centered JZW Architects Logo floating in the upper-center negative space -->
+  <div class="jzw-hero__brand">
+    <a href="/" aria-label="JZW Architects Home">
+      <img src={SITE.logo} alt="JZW Architects" width="320" height="206" />
+    </a>
+  </div>
+
+  <!-- Left / Right Edge Outline Caret Arrows -->
+  <button
+    type="button"
+    class="jzw-hero__arrow jzw-hero__arrow--prev"
+    id="hero-prev"
+    aria-label="Previous project photo"
+  >
+    <svg viewBox="0 0 24 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 4L6 24l12 20" />
+    </svg>
+  </button>
+
+  <button
+    type="button"
+    class="jzw-hero__arrow jzw-hero__arrow--next"
+    id="hero-next"
+    aria-label="Next project photo"
+  >
+    <svg viewBox="0 0 24 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 4l12 20L6 44" />
+    </svg>
+  </button>
+
+  <!-- Centered Bottom "Learn More" Button + Subtle Slide Dots -->
+  <div class="jzw-hero__bottom">
+    <a href="/firm" class="jzw-hero__learn-more">Learn More</a>
+
+    <div class="jzw-hero__dots" role="tablist" aria-label="Select slide">
+      {
+        HERO_SLIDES.map((slide, index) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={index === 0 ? 'true' : 'false'}
+            aria-label={`Slide ${index + 1}: ${slide.title}`}
+            class={`jzw-hero__dot ${index === 0 ? 'is-active' : ''}`}
+            data-goto={index}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .jzw-hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 560px;
+    background-color: var(--jzw-white);
+    overflow: hidden;
+  }
+
+  .jzw-hero__slides {
+    position: absolute;
+    inset: 0;
+  }
+
+  .jzw-hero__slide {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    background-color: var(--jzw-white);
+    transform: translateX(100%);
+    visibility: hidden;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .jzw-hero__slide.is-active {
+    transform: translateX(0);
+    visibility: visible;
+    z-index: 2;
+    pointer-events: auto;
+  }
+
+  .jzw-hero__slide.is-animating {
+    transition: transform 780ms var(--jzw-ease);
+  }
+
+  .jzw-hero__slide.is-exit-left {
+    transform: translateX(-100%);
+    visibility: visible;
+    z-index: 1;
+  }
+
+  .jzw-hero__slide.is-exit-right {
+    transform: translateX(100%);
+    visibility: visible;
+    z-index: 1;
+  }
+
+  .jzw-hero__slide.is-prep-left {
+    transform: translateX(-100%);
+    visibility: visible;
+    z-index: 2;
+  }
+
+  .jzw-hero__slide.is-prep-right {
+    transform: translateX(100%);
+    visibility: visible;
+    z-index: 2;
+  }
+
+  /* Wrapper locks bottom to 0px so image ALWAYS meets the bottom edge cleanly */
+  .jzw-hero__img-box {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 0;
+    overflow: hidden;
+  }
+
+  .jzw-hero__img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Per-slide natural top white gradient */
+  .jzw-hero__top-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  /* Centered JZW Architects Logo inside the clear negative-space band */
+  .jzw-hero__brand {
+    position: absolute;
+    top: clamp(3rem, 7vh, 4.75rem);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    width: clamp(165px, 16vw, 250px);
+    pointer-events: auto;
+  }
+
+  .jzw-hero__brand img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Left & Right Outline Caret Arrows */
+  .jzw-hero__arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 56px;
+    height: 84px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.92);
+    filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.58)) drop-shadow(0 0 10px rgba(0, 0, 0, 0.25));
+    transition: color var(--jzw-transition), transform var(--jzw-transition);
+  }
+
+  .jzw-hero__arrow svg {
+    width: 30px;
+    height: 60px;
+  }
+
+  .jzw-hero__arrow--prev {
+    left: clamp(0.25rem, 1vw, 1rem);
+  }
+
+  .jzw-hero__arrow--next {
+    right: clamp(0.25rem, 1vw, 1rem);
+  }
+
+  .jzw-hero__arrow:hover {
+    color: var(--jzw-orange);
+    transform: translateY(-50%) scale(1.06);
+  }
+
+  /* Centered Bottom "Learn More" Button + subtle dots */
+  .jzw-hero__bottom {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(1.5rem, 4.2vh, 2.75rem);
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.95rem;
+  }
+
+  .jzw-hero__learn-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 215px;
+    height: 50px;
+    padding-inline: 2.25rem;
+    background-color: var(--jzw-orange);
+    color: var(--jzw-white);
+    font-family: var(--jzw-font-body);
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border-radius: 7px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    transition:
+      background-color var(--jzw-transition),
+      transform var(--jzw-transition),
+      box-shadow var(--jzw-transition);
+  }
+
+  .jzw-hero__learn-more:hover {
+    background-color: var(--jzw-orange-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
+  }
+
+  .jzw-hero__dots {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .jzw-hero__dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    background-color: transparent;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    transition: background-color var(--jzw-transition), border-color var(--jzw-transition), width var(--jzw-transition);
+  }
+
+  .jzw-hero__dot:hover {
+    background-color: rgba(255, 255, 255, 0.6);
+  }
+
+  .jzw-hero__dot.is-active {
+    width: 22px;
+    background-color: var(--jzw-orange);
+    border-color: var(--jzw-orange);
+  }
+
+  @media (max-width: 720px) {
+    .jzw-hero__brand {
+      top: 4rem;
+      width: clamp(150px, 44vw, 220px);
+    }
+    .jzw-hero__arrow {
+      width: 44px;
+      height: 64px;
+    }
+    .jzw-hero__arrow svg {
+      width: 22px;
+      height: 44px;
+    }
+    .jzw-hero__learn-more {
+      min-width: 190px;
+      height: 46px;
+      font-size: 1rem;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const hero = document.querySelector('.jzw-hero');
+    const slides = Array.from(document.querySelectorAll('.jzw-hero__slide'));
+    const dots = Array.from(document.querySelectorAll('.jzw-hero__dot'));
+    const prevBtn = document.getElementById('hero-prev');
+    const nextBtn = document.getElementById('hero-next');
+
+    if (!slides.length || !hero) return;
+
+    const INTERVAL = 8000;
+    const SLIDE_MS = 820;
+    let current = 0;
+    let timer = null;
+    let isSliding = false;
+
+    const updateDots = () => {
+      dots.forEach((dot, i) => {
+        const active = i === current;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-selected', String(active));
+      });
+    };
+
+    const goTo = (index, instant = false, direction = null) => {
+      const next = (index + slides.length) % slides.length;
+      if (next === current && !instant) return;
+      if (isSliding && !instant) return;
+
+      const outgoing = slides[current];
+      const incoming = slides[next];
+
+      if (instant) {
+        slides.forEach((s, i) => {
+          s.classList.remove('is-active', 'is-animating', 'is-exit-left', 'is-exit-right', 'is-prep-left', 'is-prep-right');
+          s.setAttribute('aria-hidden', String(i !== next));
+        });
+        incoming.classList.add('is-active');
+        current = next;
+        updateDots();
+        return;
+      }
+
+      isSliding = true;
+      // Default to sliding left (next photo enters from the right)
+      const dir = direction || (next > current || (current === slides.length - 1 && next === 0) ? 'left' : 'right');
+
+      slides.forEach((s) => {
+        if (s !== outgoing && s !== incoming) {
+          s.classList.remove('is-active', 'is-animating', 'is-exit-left', 'is-exit-right', 'is-prep-left', 'is-prep-right');
+          s.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      // Stage incoming slide off-screen without transition
+      incoming.classList.remove('is-active', 'is-animating', 'is-exit-left', 'is-exit-right', 'is-prep-left', 'is-prep-right');
+      incoming.classList.add(dir === 'left' ? 'is-prep-right' : 'is-prep-left');
+      incoming.setAttribute('aria-hidden', 'false');
+
+      // Force reflow so browser registers the starting transform
+      void incoming.offsetWidth;
+
+      // Animate both slides simultaneously
+      outgoing.classList.add('is-animating', dir === 'left' ? 'is-exit-left' : 'is-exit-right');
+      outgoing.classList.remove('is-active');
+      outgoing.setAttribute('aria-hidden', 'true');
+
+      incoming.classList.add('is-animating', 'is-active');
+      incoming.classList.remove('is-prep-left', 'is-prep-right');
+
+      current = next;
+      updateDots();
+
+      window.setTimeout(() => {
+        outgoing.classList.remove('is-animating', 'is-exit-left', 'is-exit-right');
+        incoming.classList.remove('is-animating');
+        isSliding = false;
+      }, SLIDE_MS);
+    };
+
+    const startAuto = () => {
+      stopAuto();
+      timer = window.setInterval(() => goTo(current + 1, false, 'left'), INTERVAL);
+    };
+
+    const stopAuto = () => {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    prevBtn?.addEventListener('click', () => {
+      goTo(current - 1, false, 'right');
+      startAuto();
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      goTo(current + 1, false, 'left');
+      startAuto();
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.getAttribute('data-goto'));
+        goTo(idx, false, idx >= current ? 'left' : 'right');
+        startAuto();
+      });
+    });
+
+    // Touch swipe support
+    let touchStartX = 0;
+    hero.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    hero.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 48) {
+        goTo(dx < 0 ? current + 1 : current - 1, false, dx < 0 ? 'left' : 'right');
+        startAuto();
+      }
+    }, { passive: true });
+
+    // Global keyboard arrows on homepage
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        goTo(current + 1, false, 'left');
+        startAuto();
+      } else if (e.key === 'ArrowLeft') {
+        goTo(current - 1, false, 'right');
+        startAuto();
+      }
+    });
+
+    // Support direct ?slide=N (1-indexed) without auto-advancing away
+    const params = new URLSearchParams(window.location.search);
+    const startParam = Number(params.get('slide'));
+    if (startParam >= 1 && startParam <= slides.length) {
+      goTo(startParam - 1, true);
+      return;
+    }
+
+    startAuto();
+  })();
+</script>

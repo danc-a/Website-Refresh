@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import FirmIntroBand from '../components/FirmIntroBand.astro';
+import StatsBar from '../components/StatsBar.astro';
+import ClientsBand from '../components/ClientsBand.astro';
+import ProjectCtaBand from '../components/ProjectCtaBand.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<BaseLayout title="Firm — JZW Architects">
+  <SiteHeader variant="solid" active="Firm" />
+  <main>
+    <FirmIntroBand />
+    <StatsBar />
+    <ClientsBand />
+    <ProjectCtaBand />
+  </main>
+  <SiteFooter />
+</BaseLayout>

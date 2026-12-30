@@ -1,0 +1,146 @@
+---
+/**
+ * WordPress Gutenberg Mapping:
+ * Group Block (wide) → 2-Column Columns Block (Left: Heading + Paragraphs + Buttons;
+ * Right: Image Block with accent border).
+ * Copy directly reflects DAN'S CUT.pptx Slide 10 ("About Our Firm") + jzw-a.com.
+ */
+---
+
+<section class="jzw-firm" id="firm">
+  <div class="jzw-container jzw-firm__grid">
+    <div class="jzw-firm__copy">
+      <p class="jzw-eyebrow">About Our Firm</p>
+      <h2 class="jzw-heading">Architecture shaped by an owner’s perspective.</h2>
+      <p class="jzw-lead">
+        JZW Architects opened its doors in 1999 designing custom homes in Utah. Over the past
+        nearly three decades, our portfolio has expanded to include multifamily, hotels and
+        resorts, retail, medical, dental, K–12, professional offices, industrial, and aviation.
+      </p>
+      <p class="jzw-firm__body">
+        Today, we’re a team of more than 50 architects and designers with 6 offices across Utah,
+        providing integrated architecture, interior design, and development advisory nationwide.
+        Licensed in 48 states, our work has grown in scale and variety — while the close client
+        relationships that shaped our earliest projects still guide how we work.
+      </p>
+      <div class="jzw-firm__actions">
+        <a href="/services" class="jzw-btn jzw-btn--primary">
+          Our Services
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </a>
+        <a href="/contact" class="jzw-btn jzw-btn--outline">Start a Conversation</a>
+      </div>
+    </div>
+
+    <div class="jzw-firm__media">
+      <div class="jzw-firm__frame">
+        <img
+          src="/images/portfolio/firm-feature.jpg"
+          alt="Johnson Residence exterior architecture in the foothills of North Salt Lake, Utah"
+          loading="lazy"
+        />
+      </div>
+      <div class="jzw-firm__callout">
+        <span class="jzw-firm__callout-year">EST. 1999</span>
+        <span class="jzw-firm__callout-text">Utah Roots · National Footprint</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .jzw-firm {
+    padding-block: var(--jzw-section-pad);
+    background-color: var(--jzw-white);
+  }
+
+  .jzw-firm__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+  }
+
+  .jzw-firm__body {
+    margin: 1.15rem 0 2.25rem;
+    font-size: 0.985rem;
+    line-height: 1.75;
+    color: var(--jzw-charcoal);
+  }
+
+  .jzw-firm__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .jzw-firm__media {
+    position: relative;
+    padding-bottom: 1.75rem;
+  }
+
+  .jzw-firm__frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 11;
+    background-color: var(--jzw-stone);
+  }
+
+  .jzw-firm__frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-top: 3px solid var(--jzw-orange);
+    pointer-events: none;
+  }
+
+  .jzw-firm__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms var(--jzw-ease);
+  }
+
+  .jzw-firm__media:hover .jzw-firm__frame img {
+    transform: scale(1.03);
+  }
+
+  .jzw-firm__callout {
+    position: absolute;
+    left: -1.5rem;
+    bottom: 0;
+    background-color: var(--jzw-charcoal-deep);
+    color: var(--jzw-white);
+    padding: 1.15rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    border-left: 3px solid var(--jzw-orange);
+    box-shadow: 0 14px 30px rgba(30, 32, 34, 0.16);
+  }
+
+  .jzw-firm__callout-year {
+    font-family: var(--jzw-font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    color: var(--jzw-orange);
+  }
+
+  .jzw-firm__callout-text {
+    font-family: var(--jzw-font-display);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 960px) {
+    .jzw-firm__grid {
+      grid-template-columns: 1fr;
+    }
+    .jzw-firm__callout {
+      left: 1rem;
+    }
+  }
+</style>

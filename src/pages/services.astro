@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import ServicesSection from '../components/ServicesSection.astro';
+import ProjectCtaBand from '../components/ProjectCtaBand.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<BaseLayout title="Services — JZW Architects">
+  <SiteHeader variant="solid" active="Services" />
+  <main>
+    <ServicesSection />
+    <ProjectCtaBand />
+  </main>
+  <SiteFooter />
+</BaseLayout>

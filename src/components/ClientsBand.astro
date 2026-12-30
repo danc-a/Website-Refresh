@@ -1,0 +1,78 @@
+---
+/**
+ * WordPress Gutenberg Mapping:
+ * Group Block → Heading + Paragraph + Image Block (DAN'S CUT.pptx Slide 11).
+ */
+---
+
+<section class="jzw-clients" id="clients">
+  <div class="jzw-container">
+    <div class="jzw-clients__head">
+      <p class="jzw-eyebrow">Clients & Partners</p>
+      <h2 class="jzw-heading">Built on repeat relationships.</h2>
+      <p class="jzw-lead jzw-clients__lead">
+        We’re grateful to the people and organizations who trust us with their projects. We value
+        the relationships we build along the way and take pride in earning the opportunity to work
+        together again.
+      </p>
+    </div>
+
+    <div class="jzw-clients__grid-frame">
+      <img
+        src="/images/clients/jzw-client-logo-grid.jpg"
+        alt="Selected JZW Architects clients and partners including Deer Valley, St. Regis, Guggenheim New York, Marriott, Hilton, Intermountain Healthcare, University of Utah, and National Park Service"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .jzw-clients {
+    padding-block: var(--jzw-section-pad);
+    background-color: var(--jzw-stone);
+    border-top: 1px solid var(--jzw-border);
+  }
+
+  .jzw-clients__head {
+    max-width: 720px;
+    margin: 0 auto clamp(2.5rem, 5vw, 3.75rem);
+    text-align: center;
+  }
+
+  .jzw-clients__head .jzw-eyebrow {
+    justify-content: center;
+  }
+
+  .jzw-clients__head .jzw-eyebrow::after {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 1.5px;
+    background-color: var(--jzw-orange);
+  }
+
+  .jzw-clients__lead {
+    margin-inline: auto;
+  }
+
+  .jzw-clients__grid-frame {
+    background-color: var(--jzw-white);
+    border: 1px solid var(--jzw-border);
+    padding: clamp(1.5rem, 4vw, 3.25rem);
+  }
+
+  .jzw-clients__grid-frame img {
+    width: 100%;
+    height: auto;
+    margin-inline: auto;
+    filter: grayscale(100%) contrast(0.95);
+    opacity: 0.86;
+    transition: filter 450ms var(--jzw-ease), opacity 450ms var(--jzw-ease);
+  }
+
+  .jzw-clients__grid-frame:hover img {
+    filter: grayscale(0%) contrast(1);
+    opacity: 1;
+  }
+</style>

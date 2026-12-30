@@ -1,0 +1,263 @@
+---
+/**
+ * WordPress Gutenberg Mapping:
+ * Group Block → Tabbed Services Showcase (matches DAN'S CUT.pptx Slides 22–26).
+ * All 5 service pills/tabs toggle description, capability list, and paired architectural image.
+ */
+import { SERVICES } from '../data/services';
+---
+
+<section class="jzw-services" id="services">
+  <div class="jzw-container">
+    <div class="jzw-services__header">
+      <div>
+        <p class="jzw-eyebrow">Services</p>
+        <h2 class="jzw-heading">Integrated expertise from site to completion.</h2>
+      </div>
+      <a href="/contact" class="jzw-btn jzw-btn--primary">
+        Start a Project
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M13 5l7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Service Pill Navigation (Matches DAN'S CUT Slides 22–26) -->
+    <div class="jzw-services__tabs" role="tablist" aria-label="JZW Services">
+      {
+        SERVICES.map((svc, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${svc.id}`}
+            aria-controls={`panel-${svc.id}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            class={`jzw-services__tab ${idx === 0 ? 'is-active' : ''}`}
+            data-service-tab={svc.id}
+          >
+            <span class="jzw-services__tab-num">0{idx + 1}</span>
+            {svc.tabLabel}
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Tab Panels -->
+    <div class="jzw-services__panels">
+      {
+        SERVICES.map((svc, idx) => (
+          <article
+            id={`panel-${svc.id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${svc.id}`}
+            class={`jzw-service-panel ${idx === 0 ? 'is-active' : ''}`}
+            hidden={idx !== 0}
+          >
+            <div class="jzw-service-panel__copy">
+              <h3 class="jzw-service-panel__title">{svc.title}</h3>
+              <p class="jzw-lead">{svc.description}</p>
+              <ul class="jzw-service-panel__list">
+                {svc.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+              <a href="/contact" class="jzw-service-panel__link">
+                Ask about {svc.tabLabel}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+            <div class="jzw-service-panel__media">
+              <img src={svc.image} alt={svc.imageAlt} loading="lazy" />
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .jzw-services {
+    padding-block: var(--jzw-section-pad);
+    background-color: var(--jzw-white);
+  }
+
+  .jzw-services__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 2.5rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .jzw-services__header .jzw-heading {
+    margin-bottom: 0;
+    max-width: 620px;
+  }
+
+  .jzw-services__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--jzw-border);
+  }
+
+  .jzw-services__tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.7rem 1.2rem;
+    background-color: var(--jzw-stone);
+    border: 1px solid var(--jzw-border);
+    border-radius: var(--jzw-radius-btn);
+    font-family: var(--jzw-font-display);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--jzw-charcoal);
+    transition:
+      background-color var(--jzw-transition),
+      border-color var(--jzw-transition),
+      color var(--jzw-transition);
+  }
+
+  .jzw-services__tab-num {
+    font-family: var(--jzw-font-mono);
+    font-size: 0.7rem;
+    color: var(--jzw-slate);
+  }
+
+  .jzw-services__tab:hover {
+    border-color: var(--jzw-orange);
+    color: var(--jzw-orange);
+  }
+
+  .jzw-services__tab.is-active {
+    background-color: var(--jzw-orange);
+    border-color: var(--jzw-orange);
+    color: var(--jzw-white);
+  }
+
+  .jzw-services__tab.is-active .jzw-services__tab-num {
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .jzw-service-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .jzw-service-panel[hidden] {
+    display: none;
+  }
+
+  .jzw-service-panel__title {
+    font-family: var(--jzw-font-display);
+    font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--jzw-charcoal-deep);
+    margin: 0 0 1rem;
+  }
+
+  .jzw-service-panel__list {
+    list-style: none;
+    margin: 1.75rem 0 2rem;
+    padding: 0;
+    border-top: 1px solid var(--jzw-border);
+  }
+
+  .jzw-service-panel__list li {
+    position: relative;
+    padding: 0.85rem 0 0.85rem 1.35rem;
+    border-bottom: 1px solid var(--jzw-border);
+    font-size: 0.95rem;
+    color: var(--jzw-charcoal-deep);
+  }
+
+  .jzw-service-panel__list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 2px;
+    background-color: var(--jzw-orange);
+  }
+
+  .jzw-service-panel__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--jzw-font-display);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--jzw-orange);
+  }
+
+  .jzw-service-panel__link svg {
+    width: 15px;
+    height: 15px;
+    transition: transform var(--jzw-transition);
+  }
+
+  .jzw-service-panel__link:hover svg {
+    transform: translateX(4px);
+  }
+
+  .jzw-service-panel__media {
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background-color: var(--jzw-stone);
+    border-right: 3px solid var(--jzw-orange);
+  }
+
+  .jzw-service-panel__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 900px) {
+    .jzw-service-panel {
+      grid-template-columns: 1fr;
+    }
+    .jzw-service-panel__media {
+      order: -1;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const tabs = Array.from(document.querySelectorAll('[data-service-tab]'));
+    const panels = Array.from(document.querySelectorAll('.jzw-service-panel'));
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const id = tab.getAttribute('data-service-tab');
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((p) => {
+          const match = p.id === `panel-${id}`;
+          p.hidden = !match;
+          p.classList.toggle('is-active', match);
+        });
+      });
+    });
+  })();
+</script>
